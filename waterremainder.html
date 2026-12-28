@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HydroBloom - Water Reminder</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #e4f7ff, #f0edff);
+    color: #294b65;
+}
+
+header {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 15px #a5cde533;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #278bc4;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #52758e;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #278bc4;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-size: 34px;
+    color: #247eb5;
+}
+
+.welcome p {
+    color: #7893a7;
+    margin-top: 8px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #8cbddc30;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.number {
+    font-size: 30px;
+    color: #2998d1;
+    font-weight: bold;
+}
+
+.progress-card {
+    text-align: center;
+}
+
+.circle {
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    margin: 15px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: conic-gradient(#48b8ed 0%, #e5f3fa 0%);
+    position: relative;
+}
+
+.circle::before {
+    content: "";
+    position: absolute;
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background: white;
+}
+
+.circle span {
+    z-index: 1;
+    font-size: 30px;
+    font-weight: bold;
+    color: #278bc4;
+}
+
+button {
+    border: none;
+    padding: 12px 17px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #50b9eb, #718ee9);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    margin: 5px 2px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+input, select {
+    padding: 12px;
+    width: 100%;
+    border: 1px solid #cce4f2;
+    border-radius: 10px;
+    margin: 8px 0;
+    outline: none;
+}
+
+.progress-bar {
+    height: 13px;
+    background: #e5f1f8;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #53c4ed, #8589ed);
+    transition: 0.5s;
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f1f9ff;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 12px;
+    gap: 10px;
+}
+
+.history-item button {
+    background: #f4dce6;
+    color: #a44464;
+    padding: 7px 10px;
+}
+
+.glass {
+    width: 48px;
+    height: 65px;
+    border: 3px solid #67bce5;
+    border-radius: 5px 5px 13px 13px;
+    margin: 15px auto;
+    overflow: hidden;
+    display: flex;
+    align-items: end;
+}
+
+.water {
+    width: 100%;
+    height: 0%;
+    background: #5bc5f0;
+    transition: height 0.6s;
+}
+
+footer {
+    text-align: center;
+    background: white;
+    padding: 25px;
+    margin-top: 40px;
+    color: #5182a2;
+}
+
+footer h3 {
+    color: #278bc4;
+    margin-bottom: 8px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">💧 HydroBloom</div>
+
+    <nav>
+        <a href="#home">🏠 Home</a>
+        <a href="#track">💧 Track Water</a>
+        <a href="#reminders">⏰ Reminders</a>
+        <a href="#history">📊 History</a>
+        <a href="#settings">⚙️ Settings</a>
+    </nav>
+</header>
+
+<div class="container" id="home">
+
+    <div class="welcome">
+        <h1>Stay Hydrated, Stay Healthy! 💦</h1>
+        <p id="date"></p>
+        <p>Drink water regularly and make every day refreshing!</p>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="card progress-card">
+            <h2>Today's Progress</h2>
+
+            <div class="circle" id="circle">
+                <span id="percentage">0%</span>
+            </div>
+
+            <div class="glass">
+                <div class="water" id="water"></div>
+            </div>
+
+            <p>Daily hydration goal</p>
+            <h2 id="goalText">2000 ml</h2>
+        </div>
+
+        <div class="card">
+            <h2>🥤 Water Consumed</h2>
+            <div class="number" id="consumed">0 ml</div>
+            <p>Today's total intake</p>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Remaining Water</h2>
+            <div class="number" id="remaining">2000 ml</div>
+            <p>Keep drinking water!</p>
+        </div>
+
+        <div class="card">
+            <h2>🥛 Glasses Consumed</h2>
+            <div class="number" id="glasses">0</div>
+            <p>250 ml per glass</p>
+        </div>
+
+        <div class="card">
+            <h2>✨ Motivation</h2>
+            <p id="motivation">
+                Every sip brings you closer to your goal!
+            </p>
+        </div>
+
+    </div>
+
+    <div class="section dashboard">
+
+        <div class="card" id="track">
+            <h2>💧 Track Your Water</h2>
+            <p>Quick Add Water</p>
+
+            <button onclick="addWater(100)">+100 ml</button>
+            <button onclick="addWater(150)">+150 ml</button>
+            <button onclick="addWater(250)">+250 ml</button>
+            <button onclick="addWater(500)">+500 ml</button>
+
+            <h3 style="margin-top:15px">Custom Amount</h3>
+
+            <input type="number" id="customAmount"
+            placeholder="Enter amount in ml" min="1" max="5000">
+
+            <button onclick="addCustom()">Add Water</button>
+        </div>
+
+        <div class="card" id="reminders">
+            <h2>⏰ Water Reminders</h2>
+
+            <label>Reminder Interval</label>
+
+            <select id="interval">
+                <option value="30">30 Minutes</option>
+                <option value="60" selected>1 Hour</option>
+                <option value="120">2 Hours</option>
+            </select>
+
+            <button onclick="startReminder()">Start Reminder</button>
+            <button onclick="stopReminder()">Stop Reminder</button>
+
+            <p id="reminderStatus">Reminders are currently off.</p>
+        </div>
+
+        <div class="card" id="settings">
+            <h2>⚙️ Settings</h2>
+
+            <label>Daily Water Goal (ml)</label>
+
+            <input type="number" id="goalInput"
+            value="2000" min="250" max="10000">
+
+            <button onclick="saveGoal()">Save Goal</button>
+
+            <button onclick="resetDay()"
+            style="background:#ed91ad">
+                Reset Day
+            </button>
+        </div>
+
+        <div class="card" id="history">
+            <h2>📊 Water Intake History</h2>
+
+            <div id="historyList">
+                No water entries yet.
+            </div>
+
+            <button onclick="clearHistory()"
+            style="background:#ed91ad">
+                Clear History
+            </button>
+        </div>
+
+    </div>
+
+    <div class="section card">
+        <h2>📈 Daily Hydration Summary</h2>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="summary">0% completed</p>
+        <p id="entryCount">Total entries: 0</p>
+        <p id="average">Average per entry: 0 ml</p>
+    </div>
+
+</div>
+
+<footer>
+    <h3>💧 Drink More Water, Live a Healthier Life!</h3>
+    <p>© 2026 HydroBloom | Stay Fresh, Stay Healthy!</p>
+</footer>
+
+<script>
+
+// DATA STORAGE
+const STORAGE_KEY = "hydrobloom-data";
+
+function today() {
+    return new Date().toLocaleDateString("en-CA");
+}
+
+function newData() {
+    return {
+        date: today(),
+        goal: 2000,
+        entries: []
+    };
+}
+
+function loadData() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+
+        if (!saved || saved.date !== today()) {
+            return newData();
+        }
+
+        return {
+            date: saved.date,
+            goal: saved.goal || 2000,
+            entries: Array.isArray(saved.entries) ? saved.entries : []
+        };
+    } catch {
+        return newData();
+    }
+}
+
+let data = loadData();
+let reminderTimer = null;
+let celebrated = false;
+
+function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function totalWater() {
+    return data.entries.reduce(
+        (sum, item) => sum + Number(item.amount), 0
+    );
+}
+
+// UPDATE DASHBOARD
+function updateDashboard() {
+
+    let total = totalWater();
+    let goal = data.goal;
+    let remaining = Math.max(0, goal - total);
+
+    let percent = Math.min(
+        100, Math.round((total / goal) * 100)
+    );
+
+    document.getElementById("consumed").innerText =
+        total + " ml";
+
+    document.getElementById("remaining").innerText =
+        remaining + " ml";
+
+    document.getElementById("percentage").innerText =
+        percent + "%";
+
+    document.getElementById("glasses").innerText =
+        (total / 250).toFixed(1);
+
+    document.getElementById("goalText").innerText =
+        goal + " ml";
+
+    document.getElementById("goalInput").value = goal;
+
+    document.getElementById("circle").style.background =
+        `conic-gradient(#48b8ed ${percent}%, #e5f3fa ${percent}%)`;
+
+    document.getElementById("water").style.height =
+        percent + "%";
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    document.getElementById("summary").innerText =
+        percent + "% completed";
+
+    document.getElementById("entryCount").innerText =
+        "Total entries: " + data.entries.length;
+
+    let average = data.entries.length
+        ? Math.round(total / data.entries.length)
+        : 0;
+
+    document.getElementById("average").innerText =
+        "Average per entry: " + average + " ml";
+
+    let messages = [
+        "Every sip brings you closer to your goal! 💧",
+        "Great job! Keep yourself hydrated! 🌊",
+        "Amazing! Your hydration journey is going well! ✨"
+    ];
+
+    document.getElementById("motivation").innerText =
+        percent >= 100
+        ? "Congratulations! You reached your daily goal! 🎉"
+        : percent >= 50
+        ? messages[1]
+        : messages[0];
+
+    renderHistory();
+}
+
+// ADD WATER
+function addWater(amount) {
+
+    amount = Number(amount);
+
+    if (!Number.isInteger(amount) ||
+        amount < 1 || amount > 5000) {
+        alert("Enter an amount between 1 and 5000 ml.");
+        return;
+    }
+
+    let before = totalWater();
+
+    data.entries.push({
+        id: Date.now() + Math.random(),
+        amount: amount,
+        time: new Date().toISOString()
+    });
+
+    saveData();
+    updateDashboard();
+
+    if (before < data.goal && totalWater() >= data.goal
+        && !celebrated) {
+
+        celebrated = true;
+        alert("🎉 Congratulations! Daily water goal completed!");
+    }
+}
+
+// CUSTOM WATER
+function addCustom() {
+
+    let amount = document.getElementById("customAmount").value;
+
+    if (amount === "") {
+        alert("Please enter an amount!");
+        return;
+    }
+
+    addWater(amount);
+
+    document.getElementById("customAmount").value = "";
+}
+
+// DISPLAY HISTORY
+function renderHistory() {
+
+    let history = document.getElementById("historyList");
+
+    history.innerHTML = "";
+
+    if (data.entries.length === 0) {
+        history.innerHTML = "<p>No water entries yet. 💧</p>";
+        return;
+    }
+
+    [...data.entries].reverse().forEach(entry => {
+
+        let time = new Date(entry.time).toLocaleTimeString(
+            [], {hour:"2-digit", minute:"2-digit"}
+        );
+
+        let item = document.createElement("div");
+        item.className = "history-item";
+
+        let info = document.createElement("span");
+        info.innerText = "💧 " + time + " - " + entry.amount + " ml";
+
+        let del = document.createElement("button");
+        del.innerText = "Delete";
+
+        del.onclick = function() {
+            deleteEntry(entry.id);
+        };
+
+        item.append(info, del);
+        history.appendChild(item);
+    });
+}
+
+// DELETE HISTORY ENTRY
+function deleteEntry(id) {
+
+    data.entries = data.entries.filter(
+        entry => entry.id !== id
+    );
+
+    saveData();
+    updateDashboard();
+}
+
+// CLEAR HISTORY
+function clearHistory() {
+
+    if (confirm("Delete all today's water entries?")) {
+
+        data.entries = [];
+        celebrated = false;
+
+        saveData();
+        updateDashboard();
+    }
+}
+
+// SAVE DAILY GOAL
+function saveGoal() {
+
+    let goal = Number(
+        document.getElementById("goalInput").value
+    );
+
+    if (!Number.isInteger(goal) ||
+        goal < 250 || goal > 10000) {
+
+        alert("Enter a goal between 250 and 10000 ml.");
+        return;
+    }
+
+    data.goal = goal;
+    celebrated = totalWater() >= goal;
+
+    saveData();
+    updateDashboard();
+
+    alert("Daily goal updated successfully!");
+}
+
+// RESET DAY
+function resetDay() {
+
+    if (confirm("Reset today's water tracking?")) {
+
+        data.entries = [];
+        celebrated = false;
+
+        saveData();
+        updateDashboard();
+
+        alert("Today's tracking has been reset!");
+    }
+}
+
+// WATER REMINDERS
+function startReminder() {
+
+    if (!("Notification" in window)) {
+        alert("Notifications are not supported in this browser.");
+        return;
+    }
+
+    let minutes = Number(
+        document.getElementById("interval").value
+    );
+
+    function activate() {
+
+        clearInterval(reminderTimer);
+
+        reminderTimer = setInterval(() => {
+
+            if (Notification.permission === "granted") {
+
+                if (document.hidden) {
+                    new Notification("HydroBloom 💧", {
+                        body: "Time to drink some water!"
+                    });
+                } else {
+                    alert("💧 Time to drink some water!");
+                }
+            }
+
+        }, minutes * 60 * 1000);
+
+        document.getElementById("reminderStatus").innerText =
+            "Reminders ON - Every " + minutes + " minutes";
+
+        alert("Water reminders started!");
+    }
+
+    if (Notification.permission === "granted") {
+        activate();
+    }
+    else if (Notification.permission === "default") {
+
+        Notification.requestPermission().then(permission => {
+
+            if (permission === "granted") {
+                activate();
+            } else {
+                alert("Notification permission was not granted.");
+            }
+
+        });
+
+    }
+    else {
+        alert("Please allow notifications in browser settings.");
+    }
+}
+
+// STOP REMINDER
+function stopReminder() {
+
+    clearInterval(reminderTimer);
+    reminderTimer = null;
+
+    document.getElementById("reminderStatus").innerText =
+        "Reminders are currently off.";
+
+    alert("Water reminders stopped!");
+}
+
+// DATE
+function checkNewDay() {
+
+    if (data.date !== today()) {
+
+        data = newData();
+        celebrated = false;
+
+        saveData();
+        updateDashboard();
+    }
+}
+
+document.getElementById("date").innerText =
+    "📅 " + new Date().toDateString();
+
+setInterval(checkNewDay, 60000);
+
+updateDashboard();
+
+saveData();
+
+</script>
+
+</body>
+</html>
